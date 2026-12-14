@@ -4,6 +4,7 @@ from langchain_core.tools import tool
 from pydantic import BaseModel, Field
 from typing import Literal
 from dotenv import load_dotenv
+from langchain_tavily import TavilySearch
 
 load_dotenv()
 
@@ -73,3 +74,23 @@ for message, metadata in agent.stream(
 ):
     if message.content:
         print(message.content, end="", flush=True)
+
+# 预定义工具
+
+# https://docs.langchain.com/oss/python/integrations/tools/tavily_search
+
+tavily_search_tool = TavilySearch(
+    max_results=5,
+    topic="general",
+    # include_answer=False,
+    # include_raw_content=False,
+    # include_images=False,
+    # include_image_descriptions=False,
+    # search_depth="basic",
+    # time_range="day",
+    # include_domains=None,
+    # exclude_domains=None
+)
+
+search_res = tavily_search_tool.invoke("蒸蚌是什么梗？")
+print(json.dumps(search_res, indent=2, ensure_ascii=False, default=str))

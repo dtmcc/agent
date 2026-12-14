@@ -13,7 +13,7 @@ load_dotenv()
 if __name__ == '__main__':
     # 初始化model
     model = init_chat_model(
-        model="qwen-max",
+        model="qwen4-max",
         model_provider="openai",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
         base_url=os.getenv("DASHSCOPE_BASE_URL")
