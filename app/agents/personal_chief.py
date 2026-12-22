@@ -13,6 +13,8 @@ load_dotenv()
 # - 🎨 Studio UI: https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024
 # - 📚 API Docs: http://127.0.0.1:2024/docs
 
+# uv sync --upgrade 依赖升级
+
 # 定义模型
 model = init_chat_model(
     model="qwen4-max",
